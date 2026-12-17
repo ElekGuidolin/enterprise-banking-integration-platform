@@ -361,3 +361,33 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# EBIP - Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+**/secrets.json
+
+# Certificates and private keys
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Local database files
+*.mdf
+*.ldf
+*.bak
+
+# Test and coverage artifacts
+**/TestResults/
+**/coverage/
+coverage.cobertura.xml
+
+# Angular
+**/node_modules/
+**/.angular/cache/
+**/dist/
