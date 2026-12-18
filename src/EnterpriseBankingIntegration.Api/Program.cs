@@ -1,3 +1,7 @@
+using EnterpriseBankingIntegration.Infrastructure;
+using EnterpriseBankingIntegration.Application.CreditApplications.Commands;
+using EnterpriseBankingIntegration.Application.CreditApplications.Queries;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -5,6 +9,20 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+var connectionString =
+    builder.Configuration.GetConnectionString(
+        "BankingDatabase")
+    ?? throw new InvalidOperationException(
+        "BankingDatabase connection string is not configured.");
+
+builder.Services.AddInfrastructure(connectionString);
+
+builder.Services.AddScoped<CreateCreditApplicationCommandHandler>();
+
+builder.Services.AddScoped<SubmitCreditApplicationCommandHandler>();
+
+builder.Services.AddScoped<GetCreditApplicationByIdQueryHandler>();
 
 var app = builder.Build();
 
